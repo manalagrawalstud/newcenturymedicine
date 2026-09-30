@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream text-herb-900 antialiased;
+}
+
+/* Custom scrollbar for a more polished feel */
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-track {
+  background: #efe9da;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#3d8246, #159a8c);
+  border-radius: 999px;
+  border: 2px solid #efe9da;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(#2e6837, #117f73);
+}
+
+::selection {
+  background: rgba(79, 209, 165, 0.35);
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Buttons with lift + shimmer transitions */
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+  }
+  .btn:hover {
+    @apply -translate-y-0.5;
+  }
+  .btn:active {
+    @apply translate-y-0;
+  }
+
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-herb-600 to-herbal-teal text-white shadow-glow hover:shadow-glow focus-visible:ring-herb-500;
+  }
+
+  .btn-gold {
+    @apply btn bg-gradient-to-r from-gold-400 to-gold-600 text-herb-900 shadow-gold hover:text-white focus-visible:ring-gold-400;
+  }
+
+  .btn-outline {
+    @apply btn border border-herb-300 bg-white/70 text-herb-700 backdrop-blur hover:border-herb-500 hover:bg-white hover:text-herb-800 focus-visible:ring-herb-400;
+  }
+
+  .section {
+    @apply py-14 sm:py-20;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-herbal-teal;
+  }
+
+  .prose-soft p {
+    @apply mb-4 leading-relaxed text-herb-800;
+  }
+
+  /* Glassmorphism surfaces */
+  .glass {
+    @apply border border-white/50 bg-white/60 backdrop-blur-md;
+  }
+  .glass-soft {
+    @apply border border-white/40 bg-white/40 backdrop-blur-md;
+  }
+  .glass-dark {
+    @apply border border-white/10 bg-herb-900/70 backdrop-blur-md;
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    @apply bg-gradient-to-r from-herb-700 via-herbal-teal to-herb-500 bg-clip-text text-transparent;
+  }
+
+  /* Animated gradient text (pairs with bg-[length] + animate-gradient-pan) */
+  .text-gradient-anim {
+    @apply bg-gradient-to-r from-herb-700 via-herbal-teal to-gold-500 bg-clip-text text-transparent;
+    background-size: 200% auto;
+  }
+
+  /* Shimmer sweep used inside buttons/cards */
+  .shimmer-sweep::after {
+    content: "";
+    @apply pointer-events-none absolute inset-0 -translate-x-full;
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.45) 50%,
+      transparent 70%
+    );
+  }
+  .group:hover .shimmer-sweep::after {
+    @apply animate-shimmer;
+  }
+}
+
+@layer utilities {
+  /* Scroll-reveal: hidden until .is-visible is added by the Reveal component */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Respect users who prefer reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+    .animate-float,
+    .animate-gradient-pan,
+    .animate-blob,
+    .animate-pulse-glow {
+      animation: none !important;
+    }
+  }
+}
