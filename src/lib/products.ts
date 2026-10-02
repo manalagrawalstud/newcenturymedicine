@@ -83,7 +83,7 @@ export const products: Product[] = [
     seoTitle: "Alfa-Liv Syrup | Homeopathic Liver Tonic for Appetite & Digestion | NCM",
     metaDescription:
       "Buy Alfa-Liv homeopathic liver tonic (200 ml) by New Century Medicine. Enriched with Carduus Marianus and Alfalfa for sluggish liver, bloating, and appetite stimulation.",
-    amazonUrl: null,
+    amazonUrl: "https://www.amazon.in/dp/B0D94GVNC3",
   },
   {
     slug: "anti-fever",
@@ -233,7 +233,7 @@ export const products: Product[] = [
     seoTitle: "Boneset Syrup | Dengue, Chikungunya & Viral Fever Relief | NCM",
     metaDescription:
       "Boneset homeopathic syrup for viral fever, dengue, chikungunya bone pain, and joint aches. Formulated with Eupatorium and Symphytum by New Century Medicine.",
-    amazonUrl: null,
+    amazonUrl: "https://www.amazon.in/dp/B0D8G3QVHT",
   },
   {
     slug: "femolex",
@@ -285,7 +285,7 @@ export const products: Product[] = [
     seoTitle: "Femolex Syrup | Homeopathic Uterine Tonic for Menstrual Health | NCM",
     metaDescription:
       "Femolex homeopathic female tonic (200 ml) for irregular periods, menstrual cramps, leucorrhoea, and hormonal balance. Enriched with Ashoka and Pulsatilla.",
-    amazonUrl: null,
+    amazonUrl: "https://www.amazon.in/dp/B0D94HC6B4",
   },
   {
     slug: "gastrogel",
@@ -335,7 +335,7 @@ export const products: Product[] = [
     seoTitle: "Gastrogel Syrup | Homeopathic Acidity, Gas & Heartburn Relief | NCM",
     metaDescription:
       "Gastrogel homeopathic antacid syrup (100 ml) for fast relief from hyperacidity, flatulence, sour belching, and acid reflux. Manufactured by New Century Medicine.",
-    amazonUrl: null,
+    amazonUrl: "https://www.amazon.in/dp/B0D8FT982W",
   },
   {
     slug: "hysterliz",
@@ -431,7 +431,7 @@ export const products: Product[] = [
     seoTitle: "Iron Super Syrup | Homeopathic Anemia & Hemoglobin Tonic | NCM",
     metaDescription:
       "Iron Super homeopathic hematinic syrup (200 ml) for anemia, low hemoglobin, fatigue, and stamina. Non-constipating formula by New Century Medicine.",
-    amazonUrl: null,
+    amazonUrl: "https://www.amazon.in/dp/B0D6LPX43G",
   },
   {
     slug: "leucodermine",
@@ -480,7 +480,7 @@ export const products: Product[] = [
     seoTitle: "Leucodermine Powder | Homeopathic Vitiligo & Leucoderma Medicine | NCM",
     metaDescription:
       "Leucodermine oral homeopathic powder (30 gm) for vitiligo and leucoderma white patches. Stimulates melanin with Babchi and Arsenic Sulfuratum.",
-    amazonUrl: null,
+    amazonUrl: "https://www.amazon.in/dp/B0D8H7QBN2",
   },
   {
     slug: "leucodermol",
@@ -526,7 +526,7 @@ export const products: Product[] = [
     seoTitle: "Leucodermol Drops | Topical Homeopathic Medicine for White Patches | NCM",
     metaDescription:
       "Leucodermol external drops (30 ml) for local application on vitiligo and leucoderma white spots. Formulated for photo-stimulated repigmentation.",
-    amazonUrl: null,
+    amazonUrl: "https://www.amazon.in/dp/B0D8H9FZXP",
   },
   {
     slug: "pilex-super",
@@ -622,7 +622,7 @@ export const products: Product[] = [
     seoTitle: "Piles Off Drops | Fast Relief from Piles Pain & Fissures | NCM",
     metaDescription:
       "Piles Off homeopathic drops (30 ml) for fast relief from hemorrhoidal pain, anal itching, fissures, and rectal burning. Made by New Century Medicine.",
-    amazonUrl: null,
+    amazonUrl: "https://www.amazon.in/dp/B0D98TPJ5S",
   },
   {
     slug: "super-calcium",
@@ -671,7 +671,7 @@ export const products: Product[] = [
     seoTitle: "Super Calcium Syrup with Ginseng | Bone Density & Growth Tonic | NCM",
     metaDescription:
       "Super Calcium homeopathic syrup (200 ml) with Ginseng and biochemic tissue salts for bone density, osteoporosis, teeth strength, and stamina.",
-    amazonUrl: null,
+    amazonUrl: "https://www.amazon.in/dp/B0D94FCWYZ",
   },
   {
     slug: "centodol",
@@ -721,7 +721,7 @@ export const products: Product[] = [
     seoTitle: "Centodol Syrup | Non-Drowsy Homeopathic Cough Expectorant | NCM",
     metaDescription:
       "Centodol homeopathic cough syrup (100 ml) for dry, wet, and allergic cough. Non-drowsy formula with Vasaka and Drosera by New Century Medicine.",
-    amazonUrl: null,
+    amazonUrl: "https://www.amazon.in/dp/B0D8ZXM66N",
   },
   {
     slug: "regulex",
@@ -771,7 +771,7 @@ export const products: Product[] = [
     seoTitle: "Regulex Drops | Homeopathic Medicine for Irregular Periods & PCOS | NCM",
     metaDescription:
       "Regulex drops (30 ml) for regularizing delayed, missed, and scanty periods naturally. Safe non-hormonal formula by New Century Medicine.",
-    amazonUrl: null,
+    amazonUrl: "https://www.amazon.in/dp/B0DB63HR7Z",
   },
   {
     slug: "vitagin-forte",

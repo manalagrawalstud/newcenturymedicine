@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: "class",
   content: [
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -20,6 +21,7 @@ const config: Config = {
           700: "#26532e",
           800: "#214328",
           900: "#1c3722",
+          950: "#112416",
         },
         gold: {
           400: "#f0b542",

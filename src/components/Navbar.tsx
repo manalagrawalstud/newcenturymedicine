@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import ThemeToggle from "@/components/ThemeToggle";
+import AmazonIcon from "@/components/AmazonIcon";
 import { company } from "@/lib/company";
 
 const links = [
@@ -34,21 +36,23 @@ export default function Navbar() {
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "border-b border-white/40 bg-cream/70 shadow-card backdrop-blur-xl"
-          : "border-b border-transparent bg-cream/30 backdrop-blur-md"
+          ? "border-b border-white/40 bg-cream/75 shadow-card backdrop-blur-xl dark:border-white/10 dark:bg-[#09140c]/85"
+          : "border-b border-transparent bg-cream/30 backdrop-blur-md dark:bg-[#09140c]/40"
       }`}
     >
       <nav className="container-page flex h-16 items-center justify-between">
         <Link href="/" className="group flex items-center gap-3" onClick={() => setOpen(false)}>
-          <Image
-            src="/logo.png"
-            alt={`${company.name} logo`}
-            width={132}
-            height={48}
-            priority
-            className="h-9 w-auto transition-transform duration-300 group-hover:scale-105"
-          />
-          <span className="hidden text-sm font-semibold text-herb-800 sm:block">
+          <span className="rounded-md bg-white/90 p-1 dark:bg-white/95">
+            <Image
+              src="/logo.png"
+              alt={`${company.name} logo`}
+              width={132}
+              height={48}
+              priority
+              className="h-8 w-auto transition-transform duration-300 group-hover:scale-105"
+            />
+          </span>
+          <span className="hidden text-sm font-semibold text-herb-800 transition-colors dark:text-herb-100 sm:block">
             {company.name}
           </span>
         </Link>
@@ -59,7 +63,9 @@ export default function Navbar() {
               key={l.href}
               href={l.href}
               className={`group relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
-                isActive(l.href) ? "text-herb-800" : "text-herb-700 hover:text-herb-900"
+                isActive(l.href)
+                  ? "text-herb-800 dark:text-white"
+                  : "text-herb-700 hover:text-herb-900 dark:text-herb-200 dark:hover:text-white"
               }`}
             >
               {l.label}
@@ -70,6 +76,23 @@ export default function Navbar() {
               />
             </Link>
           ))}
+
+          {/* Theme Toggle Button */}
+          <div className="ml-1">
+            <ThemeToggle />
+          </div>
+
+          <a
+            href={company.amazonStoreUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Shop New Century Medicine on Amazon India"
+            className="ml-2 inline-flex items-center gap-1.5 rounded-full bg-[#232f3e] px-3 py-1.5 text-xs font-bold text-[#ff9900] shadow-sm transition-all duration-300 hover:bg-black hover:shadow hover:-translate-y-0.5 border border-[#ff9900]/30"
+          >
+            <AmazonIcon className="h-3.5 w-3.5 fill-[#ff9900] shrink-0" />
+            <span>Amazon</span>
+          </a>
+
           <a
             href={`https://wa.me/${company.whatsappNumber}`}
             target="_blank"
@@ -80,21 +103,25 @@ export default function Navbar() {
           </a>
         </div>
 
-        <button
-          type="button"
-          aria-label="Toggle menu"
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-herb-700 transition hover:bg-herb-50 md:hidden"
-        >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="transition-transform duration-300" style={{ transform: open ? "rotate(90deg)" : "none" }}>
-            {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-          </svg>
-        </button>
+        {/* Mobile Header Actions */}
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            aria-label="Toggle menu"
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-herb-700 transition hover:bg-herb-50 dark:text-herb-200 dark:hover:bg-herb-900/50"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="transition-transform duration-300" style={{ transform: open ? "rotate(90deg)" : "none" }}>
+              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
+        </div>
       </nav>
 
       {open && (
-        <div className="animate-fade-in border-t border-white/40 bg-cream/90 backdrop-blur-xl md:hidden">
+        <div className="animate-fade-in border-t border-white/40 bg-cream/95 backdrop-blur-xl dark:border-white/10 dark:bg-[#09140c]/95 md:hidden">
           <div className="container-page flex flex-col py-3">
             {links.map((l) => (
               <Link
@@ -102,12 +129,23 @@ export default function Navbar() {
                 href={l.href}
                 onClick={() => setOpen(false)}
                 className={`rounded-lg px-3 py-2.5 text-sm font-medium transition ${
-                  isActive(l.href) ? "bg-herb-100 text-herb-800" : "text-herb-700 hover:bg-herb-50"
+                  isActive(l.href)
+                    ? "bg-herb-100 text-herb-800 dark:bg-herb-900 dark:text-white"
+                    : "text-herb-700 hover:bg-herb-50 dark:text-herb-200 dark:hover:bg-herb-900/40"
                 }`}
               >
                 {l.label}
               </Link>
             ))}
+            <a
+              href={company.amazonStoreUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-[#232f3e] px-4 py-2.5 text-xs font-bold text-[#ff9900] shadow-sm border border-[#ff9900]/30"
+            >
+              <AmazonIcon className="h-4 w-4 fill-[#ff9900] shrink-0" />
+              <span>Shop on Amazon India</span>
+            </a>
             <a
               href={`https://wa.me/${company.whatsappNumber}`}
               target="_blank"

@@ -164,10 +164,10 @@ export default function SymptomsPage() {
       <div className="absolute inset-0 -z-10 bg-mesh-herb opacity-70" />
       <div className="container-page">
         <span className="eyebrow">Health & Symptom Directory</span>
-        <h1 className="mt-2 text-3xl font-extrabold text-herb-900 sm:text-5xl">
+        <h1 className="mt-2 text-3xl font-extrabold text-herb-900 dark:text-white sm:text-5xl">
           Find Homeopathic Remedies by <span className="text-gradient">Symptoms</span>
         </h1>
-        <p className="mt-4 max-w-2xl text-base sm:text-lg text-herb-700 leading-relaxed">
+        <p className="mt-4 max-w-2xl text-base sm:text-lg text-herb-700 dark:text-herb-200 leading-relaxed">
           Search clinically standardized formulations from New Century Medicine based on common ailments. Every formulation is manufactured under an AYUSH license and adheres to pharmacopoeial standards.
         </p>
 
@@ -183,11 +183,11 @@ export default function SymptomsPage() {
                 <div>
                   <div className="flex items-center gap-3">
                     <span className="text-3xl">{group.icon}</span>
-                    <h2 className="text-lg font-bold text-herb-900 group-hover:text-herbal-teal transition-colors">
+                    <h2 className="text-lg font-bold text-herb-900 dark:text-white group-hover:text-herbal-teal dark:group-hover:text-herbal-mint transition-colors">
                       {group.title}
                     </h2>
                   </div>
-                  <p className="mt-3 text-xs sm:text-sm text-herb-600 leading-relaxed">
+                  <p className="mt-3 text-xs sm:text-sm text-herb-600 dark:text-herb-300 leading-relaxed">
                     {group.description}
                   </p>
 
@@ -195,7 +195,7 @@ export default function SymptomsPage() {
                     {group.symptoms.map((sym) => (
                       <span
                         key={sym}
-                        className="rounded-full bg-white/70 px-2.5 py-0.5 text-[11px] font-medium text-herb-800 border border-herb-200/60"
+                        className="rounded-full bg-white/70 px-2.5 py-0.5 text-[11px] font-medium text-herb-800 border border-herb-200/60 dark:bg-herb-900/60 dark:text-herb-200 dark:border-herb-800/80"
                       >
                         {sym}
                       </span>
@@ -203,13 +203,13 @@ export default function SymptomsPage() {
                   </div>
                 </div>
 
-                <div className="mt-6 border-t border-white/60 pt-4 flex items-center justify-between">
+                <div className="mt-6 border-t border-white/60 dark:border-white/10 pt-4 flex items-center justify-between">
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-herb-500">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-herb-500 dark:text-herb-400">
                       Recommended Remedy:
                     </span>
-                    <p className="text-sm font-bold text-herb-900">{group.remedyName}</p>
-                    <span className="text-xs text-herb-600">{group.remedyForm}</span>
+                    <p className="text-sm font-bold text-herb-900 dark:text-white">{group.remedyName}</p>
+                    <span className="text-xs text-herb-600 dark:text-herb-400">{group.remedyForm}</span>
                   </div>
 
                   <Link
@@ -225,8 +225,8 @@ export default function SymptomsPage() {
         </div>
 
         {/* Clinical Advisory Banner */}
-        <div className="mt-16 rounded-3xl glass p-6 sm:p-8 border-l-4 border-l-gold-500 text-xs sm:text-sm text-herb-700 leading-relaxed">
-          <h3 className="font-bold text-herb-900 text-base mb-1">Physician Advisory & Safe Usage</h3>
+        <div className="mt-16 rounded-3xl glass p-6 sm:p-8 border-l-4 border-l-gold-500 text-xs sm:text-sm text-herb-700 dark:text-herb-300 leading-relaxed">
+          <h3 className="font-bold text-herb-900 dark:text-white text-base mb-1">Physician Advisory & Safe Usage</h3>
           <p>
             Homeopathic medicines are traditional remedies prepared according to official homeopathic pharmacopoeias. While safe and non-toxic, diagnosis by a registered homeopathic doctor is recommended for persistent or severe symptoms. Self-medication is not advised for prolonged chronic ailments.
           </p>

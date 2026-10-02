@@ -15,10 +15,10 @@ export default function ProductsPage() {
       <div className="absolute inset-0 -z-10 bg-mesh-herb opacity-70" />
       <div className="container-page">
         <p className="eyebrow">Catalogue</p>
-        <h1 className="mt-2 text-4xl font-bold text-herb-900">
+        <h1 className="mt-2 text-4xl font-bold text-herb-900 dark:text-white">
           Our <span className="text-gradient">Products</span>
         </h1>
-        <p className="mt-3 max-w-2xl text-herb-700">
+        <p className="mt-3 max-w-2xl text-herb-700 dark:text-herb-200">
           A complete range of homeopathic medicines crafted for everyday family wellness. Filter by
           category or search to find what you need.
         </p>

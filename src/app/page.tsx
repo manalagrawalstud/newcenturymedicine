@@ -2,84 +2,125 @@ import Link from "next/link";
 import Image from "next/image";
 import ProductCard from "@/components/ProductCard";
 import Reveal from "@/components/Reveal";
+import BrandVideoHero from "@/components/BrandVideoHero";
+import LocationMap from "@/components/LocationMap";
+import AmazonIcon from "@/components/AmazonIcon";
 import { products } from "@/lib/products";
 import { company } from "@/lib/company";
 
 const featured = products.slice(0, 8);
 
-const values = [
+const manufacturingPillars = [
   {
-    title: "Quality first",
-    body: "Produced in a GMP-certified facility with a focus on consistent, dependable quality.",
-    color: "from-herb-500 to-herbal-teal",
+    title: "Standardized Potencies",
+    desc: "Precise succussion and dilution adhering strictly to official homeopathic pharmacopoeial guidelines.",
     icon: (
-      <path d="M12 2l7 4v6c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-4zM9 12l2 2 4-4" />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
     ),
+    color: "from-herb-500 to-herbal-teal",
   },
   {
-    title: "Homeopathic care",
-    body: "A growing range of homeopathic medicines for everyday family wellness.",
+    title: "Quality Control Verification",
+    desc: "Botanicals, mineral salts, and finished amber packaging undergo rigorous laboratory testing for purity and safety.",
+    icon: (
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+    ),
     color: "from-herbal-teal to-brand-blue",
-    icon: <path d="M12 21s-7-4.35-7-10a7 7 0 0114 0c0 5.65-7 10-7 10z" />,
   },
   {
-    title: "Safety & wellness",
-    body: "Committed to the safety and wellbeing of every customer we serve.",
+    title: "Practitioner Guided Care",
+    desc: "Trusted by registered homeopathic doctors, clinicians, and authorized retail chemists across India.",
+    icon: (
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+    ),
     color: "from-gold-400 to-gold-600",
-    icon: <path d="M20 6L9 17l-5-5" />,
   },
 ];
 
 export default function HomePage() {
   return (
     <>
-      {/* Hero */}
+      {/* Hero Section */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-herb-50 to-cream" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-herb-50 to-cream dark:from-[#07120a] dark:to-[#09140c]" />
         <div className="absolute inset-0 -z-10 animate-gradient-pan bg-mesh-herb" style={{ backgroundSize: "180% 180%" }} />
-        {/* floating blobs */}
-        <div className="absolute -left-24 top-10 -z-10 h-72 w-72 animate-blob bg-herbal-mint/20 blur-3xl" />
-        <div className="absolute -right-16 bottom-0 -z-10 h-80 w-80 animate-blob bg-gold-400/20 blur-3xl" style={{ animationDelay: "3s" }} />
+        {/* Floating gradient blobs */}
+        <div className="absolute -left-24 top-10 -z-10 h-72 w-72 animate-blob bg-herbal-mint/20 blur-3xl dark:bg-herbal-mint/10" />
+        <div className="absolute -right-16 bottom-0 -z-10 h-80 w-80 animate-blob bg-gold-400/20 blur-3xl dark:bg-gold-400/10" style={{ animationDelay: "3s" }} />
 
-        <div className="container-page grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-2">
+        <div className="container-page grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-[1.1fr_1fr]">
           <div className="animate-fade-up">
-            <span className="eyebrow inline-flex items-center gap-2 rounded-full glass px-3 py-1">
-              <span className="h-2 w-2 animate-pulse-glow rounded-full bg-herbal-mint" />
-              Homeopathic Medicine Manufacturer
-            </span>
-            <h1 className="mt-4 text-4xl font-bold leading-tight sm:text-5xl">
-              <span className="text-herb-900">Natural wellness, </span>
-              <span className="text-gradient-anim animate-gradient-pan">crafted with care</span>
-            </h1>
-            <p className="mt-5 max-w-xl text-lg text-herb-700">
-              {company.name} is committed to quality, safety and customer wellness — bringing a
-              trusted range of homeopathic medicines to families everywhere.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/products" className="group btn-primary shimmer-sweep">Explore products</Link>
-              <Link href="/contact" className="btn-outline">Get in touch</Link>
+            {/* Trust badge */}
+            <div className="inline-flex items-center gap-2 rounded-full glass px-3.5 py-1 text-xs font-semibold text-herb-700 dark:text-herb-200 shadow-sm border border-herb-200/60 dark:border-white/10">
+              <span className="flex h-2 w-2 rounded-full bg-herbal-mint animate-pulse" />
+              <span>GMP Certified Facility &bull; AYUSH Licensed &bull; Est. {company.established}</span>
             </div>
-            <div className="mt-8 flex flex-wrap gap-2">
-              {company.licenses.map((l) => (
-                <span key={l.name} className="rounded-full glass px-3 py-1 text-xs font-medium text-herb-700">
-                  {l.name}
+
+            <h1 className="mt-4 text-4xl font-extrabold leading-tight sm:text-5xl text-herb-900 dark:text-white">
+              Scientific Care. <br />
+              <span className="text-gradient-anim animate-gradient-pan">Natural Healing.</span>
+            </h1>
+
+            <p className="mt-5 max-w-xl text-base sm:text-lg text-herb-700 dark:text-herb-200 leading-relaxed">
+              Carefully formulated homeopathic products, manufactured under strict GMP quality standards in Indore, India. Please use under the guidance of a registered practitioner.
+            </p>
+
+            {/* CTAs */}
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link href="/products" className="group btn-primary shimmer-sweep">
+                Explore Formulations
+              </Link>
+              <a
+                href={company.amazonStoreUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#232f3e] px-5 py-3 text-sm font-bold text-[#ff9900] shadow-md border border-[#ff9900]/30 hover:bg-black transition-all duration-300 hover:-translate-y-0.5"
+              >
+                <AmazonIcon className="h-4 w-4 fill-[#ff9900] shrink-0" />
+                <span>Buy from Amazon India</span>
+              </a>
+              <Link href="/contact" className="btn-outline">
+                Become a Partner / Contact
+              </Link>
+            </div>
+
+            {/* 3 Core Hero Badges from Website 1 */}
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-6 border-t border-herb-200/60 dark:border-white/10">
+              <div className="flex items-center gap-2 text-xs font-semibold text-herb-700 dark:text-herb-300">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-herbal-teal/20 text-herbal-teal dark:text-herbal-mint">
+                  ✓
                 </span>
-              ))}
+                <span>Standardized Formulations</span>
+              </div>
+              <div className="flex items-center gap-2 text-xs font-semibold text-herb-700 dark:text-herb-300">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-herbal-teal/20 text-herbal-teal dark:text-herbal-mint">
+                  ✓
+                </span>
+                <span>Practitioner Guided</span>
+              </div>
+              <div className="flex items-center gap-2 text-xs font-semibold text-herb-700 dark:text-herb-300">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-herbal-teal/20 text-herbal-teal dark:text-herbal-mint">
+                  ✓
+                </span>
+                <span>Indore GMP Facility</span>
+              </div>
             </div>
           </div>
 
+          {/* Right column: Interactive Brand Video Showcase Frame */}
           <div className="relative">
-            <div className="absolute -inset-6 -z-10 animate-blob bg-herb-100/70 blur-2xl" aria-hidden />
-            <div className="relative grid grid-cols-2 gap-4">
-              {products.slice(0, 4).map((p, i) => (
+            <div className="absolute -inset-4 -z-10 animate-blob bg-herb-100/70 blur-2xl dark:bg-herb-900/40" aria-hidden />
+            <BrandVideoHero />
+
+            {/* Mini preview row of top products */}
+            <div className="mt-4 grid grid-cols-4 gap-2 sm:gap-3">
+              {products.slice(0, 4).map((p) => (
                 <Link
                   key={p.slug}
                   href={`/products/${p.slug}`}
-                  className="group relative aspect-square animate-float overflow-hidden rounded-2xl glass shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:shadow-glow"
-                  style={{ animationDelay: `${i * 0.8}s` }}
+                  className="group relative aspect-square overflow-hidden rounded-xl glass p-1 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-herbal-mint"
                 >
-                  <span className="absolute inset-0 -z-10 bg-gradient-to-br from-white/40 to-herbal-mint/10" />
-                  <Image src={p.image} alt={p.name} fill sizes="240px" className="object-contain p-4 transition-transform duration-500 group-hover:scale-110" />
+                  <Image src={p.image} alt={p.name} fill sizes="100px" className="object-contain p-2 transition-transform duration-300 group-hover:scale-110" />
                 </Link>
               ))}
             </div>
@@ -87,45 +128,86 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Values */}
-      <section className="section">
-        <div className="container-page grid gap-6 sm:grid-cols-3">
-          {values.map((v, i) => (
-            <Reveal key={v.title} delay={i * 110}>
-              <div className="group h-full rounded-2xl glass p-6 shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:shadow-glow">
-                <span className={`flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${v.color} text-white shadow-glow transition-transform duration-300 group-hover:scale-110`}>
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    {v.icon}
-                  </svg>
-                </span>
-                <h3 className="mt-4 text-lg font-semibold text-herb-900">{v.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-herb-700">{v.body}</p>
-              </div>
-            </Reveal>
-          ))}
+      {/* Stats Banner from Website 1 */}
+      <section className="border-y border-sand/80 bg-white/50 backdrop-blur-md dark:border-white/10 dark:bg-herb-950/60 py-7">
+        <div className="container-page grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
+          <div>
+            <div className="text-2xl sm:text-3xl font-extrabold text-herb-900 dark:text-white">15+</div>
+            <div className="mt-1 text-xs font-semibold text-herb-600 dark:text-herb-300 uppercase tracking-wider">
+              Specialist Formulations
+            </div>
+          </div>
+          <div>
+            <div className="text-2xl sm:text-3xl font-extrabold text-herbal-teal dark:text-herbal-mint">GMP</div>
+            <div className="mt-1 text-xs font-semibold text-herb-600 dark:text-herb-300 uppercase tracking-wider">
+              Quality Standards
+            </div>
+          </div>
+          <div>
+            <div className="text-2xl sm:text-3xl font-extrabold text-gold-500">AYUSH</div>
+            <div className="mt-1 text-xs font-semibold text-herb-600 dark:text-herb-300 uppercase tracking-wider">
+              Licensed Manufacturing
+            </div>
+          </div>
+          <div>
+            <div className="text-2xl sm:text-3xl font-extrabold text-herb-900 dark:text-white">Indore, MP</div>
+            <div className="mt-1 text-xs font-semibold text-herb-600 dark:text-herb-300 uppercase tracking-wider">
+              Facility (Est. {company.established})
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Featured products */}
-      <section className="section relative overflow-hidden">
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-herb-50/60 to-transparent" />
+      {/* Manufacturing Standards & Pillars from Website 1 */}
+      <section className="section">
+        <div className="container-page">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="eyebrow">Pioneering Natural Healthcare</span>
+            <h2 className="mt-2 text-3xl font-bold text-herb-900 dark:text-white">
+              Committed to Quality, Safety & Standardized Care
+            </h2>
+            <p className="mt-3 text-sm text-herb-600 dark:text-herb-300 leading-relaxed">
+              At New Century Medicine, we bridge the discipline of classical homeopathy with rigorous modern pharmaceutical manufacturing in Indore, Madhya Pradesh.
+            </p>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-3">
+            {manufacturingPillars.map((p, i) => (
+              <Reveal key={p.title} delay={i * 120}>
+                <div className="group h-full rounded-3xl glass p-7 shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:shadow-glow">
+                  <span className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${p.color} text-white shadow-glow transition-transform duration-300 group-hover:scale-110`}>
+                    <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      {p.icon}
+                    </svg>
+                  </span>
+                  <h3 className="mt-5 text-lg font-bold text-herb-900 dark:text-white">{p.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-herb-700 dark:text-herb-300">{p.desc}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Formulations Catalog */}
+      <section className="section relative overflow-hidden bg-gradient-to-b from-herb-50/50 to-transparent dark:from-herb-950/40 dark:to-transparent">
         <div className="container-page">
           <Reveal>
             <div className="flex items-end justify-between gap-4">
               <div>
-                <p className="eyebrow">Our range</p>
-                <h2 className="mt-2 text-3xl font-bold text-herb-900">
-                  Featured <span className="text-gradient">products</span>
+                <p className="eyebrow">Explore Our Range</p>
+                <h2 className="mt-2 text-3xl font-bold text-herb-900 dark:text-white">
+                  Featured <span className="text-gradient">Formulations</span>
                 </h2>
               </div>
-              <Link href="/products" className="hidden text-sm font-semibold text-herb-700 transition hover:text-herb-900 sm:block">
+              <Link href="/products" className="hidden text-sm font-semibold text-herb-700 transition hover:text-herb-900 dark:text-herb-300 dark:hover:text-white sm:block">
                 View all {products.length} products →
               </Link>
             </div>
           </Reveal>
-          <div className="mt-8 grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
             {featured.map((p, i) => (
-              <Reveal key={p.slug} delay={(i % 4) * 90}>
+              <Reveal key={p.slug} delay={(i % 4) * 80}>
                 <ProductCard product={p} />
               </Reveal>
             ))}
@@ -136,27 +218,59 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* CTA */}
+      {/* B2B Distributor & Commercial Desk from Website 1 */}
       <section className="section">
         <div className="container-page">
           <Reveal>
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-herb px-6 py-12 text-center text-white shadow-glow sm:px-12">
-              <div className="absolute -right-10 -top-10 h-44 w-44 animate-blob bg-white/10 blur-2xl" aria-hidden />
-              <div className="absolute -bottom-12 -left-8 h-52 w-52 animate-blob bg-gold-400/20 blur-2xl" style={{ animationDelay: "2s" }} aria-hidden />
-              <h2 className="relative text-3xl font-bold">Looking to stock our products?</h2>
-              <p className="relative mx-auto mt-3 max-w-2xl text-herb-50/90">
-                We welcome enquiries from retailers, distributors and customers. Reach out and our
-                team will be glad to help.
-              </p>
-              <div className="relative mt-7 flex flex-wrap justify-center gap-3">
-                <a href={`https://wa.me/${company.whatsappNumber}`} target="_blank" rel="noopener noreferrer" className="group btn-gold shimmer-sweep">
-                  Enquire on WhatsApp
+            <div className="rounded-3xl glass p-8 sm:p-12 shadow-card border border-white/60 dark:border-white/10">
+              <div className="max-w-3xl">
+                <span className="eyebrow">Commercial Distribution & Retail Partners</span>
+                <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-herb-900 dark:text-white">
+                  Partner with New Century Medicine
+                </h2>
+                <p className="mt-3 text-sm sm:text-base text-herb-700 dark:text-herb-300 leading-relaxed">
+                  Expand your healthcare portfolio with GMP-manufactured homeopathic formulations. NCM offers dedicated commercial terms for regional stockists, retail chemists, and clinical practitioners.
+                </p>
+              </div>
+
+              <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {company.commercialPillars.map((c) => (
+                  <div key={c.title} className="rounded-2xl bg-white/50 dark:bg-black/20 p-5 border border-sand/80 dark:border-white/5">
+                    <span className="text-xs font-bold text-herbal-teal dark:text-herbal-mint block uppercase tracking-wider">
+                      {c.title}
+                    </span>
+                    <p className="mt-2 text-xs text-herb-600 dark:text-herb-300 leading-relaxed">
+                      {c.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3 pt-6 border-t border-sand/70 dark:border-white/10">
+                <a
+                  href={`https://wa.me/${company.whatsappNumber}?text=${encodeURIComponent(
+                    "Hello New Century Medicine, I would like to enquire about dealership, distribution, or bulk clinic supply."
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group btn-gold shimmer-sweep"
+                >
+                  Send B2B Enquiry on WhatsApp
                 </a>
-                <Link href="/contact" className="btn inline-flex bg-white/90 text-herb-800 backdrop-blur hover:bg-white">
-                  Contact us
+                <Link href="/contact" className="btn-primary">
+                  Submit Enquiry Form
                 </Link>
               </div>
             </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Interactive Location Showcase Section */}
+      <section className="section pt-0">
+        <div className="container-page">
+          <Reveal>
+            <LocationMap />
           </Reveal>
         </div>
       </section>

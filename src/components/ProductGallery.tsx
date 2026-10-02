@@ -41,10 +41,10 @@ export default function ProductGallery({ name, primary, gallery }: Props) {
               type="button"
               onClick={() => setActive(i)}
               aria-label={`Show image ${i + 1}`}
-              className={`relative aspect-square overflow-hidden rounded-xl border bg-white/70 backdrop-blur transition-all duration-300 hover:-translate-y-0.5 ${
+              className={`relative aspect-square overflow-hidden rounded-xl border bg-white/70 backdrop-blur transition-all duration-300 hover:-translate-y-0.5 dark:bg-herb-900/60 ${
                 active === i
                   ? "border-herbal-teal ring-2 ring-herbal-mint/60 shadow-glow"
-                  : "border-sand hover:border-herb-300"
+                  : "border-sand hover:border-herb-300 dark:border-herb-800/80 dark:hover:border-herbal-mint"
               }`}
             >
               <Image
