@@ -222,13 +222,12 @@ export const products: Product[] = [
       "Promotes fracture healing and bone density",
       "AYUSH licensed homeopathic medicine",
     ],
-    image: base("boneset", "bone-set-front.png"),
+    image: base("boneset", "bone-set-box.png"),
     gallery: [
-      base("boneset", "bone-set-box.png"),
-      base("boneset", "bone-set-side.png"),
-      base("boneset", "bone-set-back.png"),
       base("boneset", "bone-set-front-30ml.png"),
       base("boneset", "bone-set-box-30ml.png"),
+      base("boneset", "bone-set-side-30ml.png"),
+      base("boneset", "bone-set-back-30ml.png"),
     ],
     seoTitle: "Boneset Syrup | Dengue, Chikungunya & Viral Fever Relief | NCM",
     metaDescription:
