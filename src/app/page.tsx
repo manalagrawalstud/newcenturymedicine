@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import ProductCard from "@/components/ProductCard";
@@ -7,6 +8,10 @@ import LocationMap from "@/components/LocationMap";
 import AmazonIcon from "@/components/AmazonIcon";
 import { products } from "@/lib/products";
 import { company } from "@/lib/company";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const featured = products.slice(0, 8);
 
@@ -38,8 +43,48 @@ const manufacturingPillars = [
 ];
 
 export default function HomePage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["Organization", "LocalBusiness"],
+        "@id": `${company.url}/#organization`,
+        name: company.name,
+        alternateName: company.shortName,
+        url: company.url,
+        logo: `${company.url}/logo.png`,
+        image: `${company.url}/logo.png`,
+        description: company.about,
+        foundingDate: company.established,
+        email: company.email,
+        telephone: company.whatsapp,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: company.headOffice.line1,
+          addressLocality: company.headOffice.city,
+          addressRegion: company.headOffice.state,
+          postalCode: company.headOffice.pincode,
+          addressCountry: "IN",
+        },
+        areaServed: "IN",
+        sameAs: [company.amazonStoreUrl],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${company.url}/#website`,
+        url: company.url,
+        name: company.name,
+        publisher: { "@id": `${company.url}/#organization` },
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Hero Section */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-herb-50 to-cream dark:from-[#07120a] dark:to-[#09140c]" />
