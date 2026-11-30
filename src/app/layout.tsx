@@ -12,15 +12,22 @@ export const metadata: Metadata = {
   },
   description: company.about,
   keywords: [
-    "homeopathic medicine",
-    "homeopathy manufacturer",
     "New Century Medicine",
-    "Indore",
-    "AYUSH",
-    "GMP",
+    "homeopathic medicine",
+    "homeopathic medicine India",
+    "homeopathy manufacturer Indore",
+    "AYUSH licensed homeopathy",
+    "GMP certified homeopathic remedies",
+    "buy homeopathic medicine online",
   ],
+  icons: {
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
   openGraph: {
     type: "website",
+    locale: "en_IN",
     siteName: company.name,
     title: `${company.name} | Homeopathic Medicine Manufacturer`,
     description: company.about,
@@ -34,6 +41,9 @@ export const metadata: Metadata = {
     images: ["/logo.png"],
   },
   robots: { index: true, follow: true },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
+    : {}),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

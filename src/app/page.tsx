@@ -102,6 +102,9 @@ export default function HomePage() {
             </div>
 
             <h1 className="mt-4 text-4xl font-extrabold leading-tight sm:text-5xl text-herb-900 dark:text-white">
+              <span className="mb-2 block text-sm sm:text-base font-bold uppercase tracking-wider text-herbal-teal dark:text-herbal-mint">
+                {company.name} &mdash; Homeopathic Medicine Manufacturer
+              </span>
               Scientific Care. <br />
               <span className="text-gradient-anim animate-gradient-pan">Natural Healing.</span>
             </h1>

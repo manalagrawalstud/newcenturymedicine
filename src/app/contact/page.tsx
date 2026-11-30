@@ -2,16 +2,26 @@ import type { Metadata } from "next";
 import EnquiryForm from "@/components/EnquiryForm";
 import LocationMap from "@/components/LocationMap";
 import { company } from "@/lib/company";
+import { buildPageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact & Commercial Desk | Indore Head Office & Manufacturing Facility",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Contact & Commercial Desk | Indore Head Office & GMP Facility",
   description: `Contact ${company.name} for product enquiries, regional distribution, bulk orders, and clinic supply. Head Office at Dawa Bazar and GMP Facility at Shilnath Camp, Indore.`,
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
+  const jsonLd = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Contact", path: "/contact" },
+  ]);
+
   return (
     <section className="section">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="container-page">
         <div className="max-w-3xl">
           <p className="eyebrow">Get In Touch</p>

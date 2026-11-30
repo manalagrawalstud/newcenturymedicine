@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { products } from "@/lib/products";
+import { buildPageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Symptom & Remedy Health Index | Homeopathic Treatments | NCM",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Symptom & Remedy Health Index | Homeopathic Treatments",
   description:
     "Find recommended homeopathic formulations by health symptom. Browse targeted remedies for liver health, fever, acidity, piles, hair fall, women's care, vitiligo, and kids deworming.",
+  path: "/symptoms",
   keywords: [
     "homeopathic remedies by symptom",
     "homeopathy symptoms guide",
@@ -16,8 +18,7 @@ export const metadata: Metadata = {
     "piles bleeding treatment",
     "kids deworming syrup",
   ],
-  alternates: { canonical: "/symptoms" },
-};
+});
 
 type SymptomGroup = {
   title: string;
@@ -159,8 +160,17 @@ const symptomGroups: SymptomGroup[] = [
 ];
 
 export default function SymptomsPage() {
+  const jsonLd = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Symptoms", path: "/symptoms" },
+  ]);
+
   return (
     <section className="section relative overflow-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="absolute inset-0 -z-10 bg-mesh-herb opacity-70" />
       <div className="container-page">
         <span className="eyebrow">Health & Symptom Directory</span>

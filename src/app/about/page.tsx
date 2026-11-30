@@ -3,13 +3,14 @@ import Link from "next/link";
 import LocationMap from "@/components/LocationMap";
 import { company } from "@/lib/company";
 import { products, categories } from "@/lib/products";
+import { buildPageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "About Us | Classical Standards & GMP Manufacturing",
   description:
     "Learn about New Century Medicine (NCM), an AYUSH-licensed and GMP-certified homeopathic medicine manufacturer in Indore, Madhya Pradesh, producing standardized remedies since 2005.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   const stats = [
@@ -19,8 +20,17 @@ export default function AboutPage() {
     { value: `Est. ${company.established}`, label: "Indore, MP" },
   ];
 
+  const jsonLd = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "About", path: "/about" },
+  ]);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Page Header */}
       <section className="relative overflow-hidden bg-gradient-to-b from-herb-50 to-cream dark:from-[#07120a] dark:to-[#09140c]">
         <div className="absolute inset-0 -z-10 animate-gradient-pan bg-mesh-herb" style={{ backgroundSize: "180% 180%" }} />

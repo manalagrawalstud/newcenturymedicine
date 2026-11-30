@@ -2,16 +2,26 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { company } from "@/lib/company";
+import { buildPageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Certifications & Quality Standards | AYUSH & GMP Compliance",
   description: `Official regulatory certifications and licenses held by ${company.name}, including its Ministry of AYUSH manufacturing license and GMP-certified pharmaceutical facility in Indore.`,
-  alternates: { canonical: "/certifications" },
-};
+  path: "/certifications",
+});
 
 export default function CertificationsPage() {
+  const jsonLd = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Certifications", path: "/certifications" },
+  ]);
+
   return (
     <section className="section">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="container-page">
         <div className="max-w-3xl">
           <p className="eyebrow">Trust, Safety & Regulatory Compliance</p>

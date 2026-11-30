@@ -1,17 +1,27 @@
 import type { Metadata } from "next";
 import CatalogGrid from "@/components/CatalogGrid";
 import { products, categories } from "@/lib/products";
+import { buildPageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Products",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Homeopathic Products Catalogue",
   description:
     "Browse the full range of homeopathic medicines from New Century Medicine — tonics, fever care, digestive care, skin care, women's care and more.",
-  alternates: { canonical: "/products" },
-};
+  path: "/products",
+});
 
 export default function ProductsPage() {
+  const jsonLd = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Products", path: "/products" },
+  ]);
+
   return (
     <section className="section relative overflow-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="absolute inset-0 -z-10 bg-mesh-herb opacity-70" />
       <div className="container-page">
         <p className="eyebrow">Catalogue</p>

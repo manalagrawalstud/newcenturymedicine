@@ -27,22 +27,25 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     "New Century Medicine Indore",
   ];
 
+  const cleanTitle = product.seoTitle.replace(/\s*\|\s*NCM$/i, "");
+
   return {
-    title: product.seoTitle,
+    title: cleanTitle,
     description: product.metaDescription,
     keywords: keywords,
     alternates: { canonical: `/products/${product.slug}` },
     openGraph: {
-      title: product.seoTitle,
+      title: `${cleanTitle} | ${company.name}`,
       description: product.metaDescription,
       images: [product.image],
       type: "website",
+      locale: "en_IN",
       url: `${company.url}/products/${product.slug}`,
       siteName: company.name,
     },
     twitter: {
       card: "summary_large_image",
-      title: product.seoTitle,
+      title: `${cleanTitle} | ${company.name}`,
       description: product.metaDescription,
       images: [product.image],
     },
@@ -77,16 +80,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
           name: company.name,
           url: company.url,
         },
-        offers: {
-          "@type": "Offer",
-          availability: "https://schema.org/InStock",
-          priceCurrency: "INR",
-          url: `${company.url}/products/${product.slug}`,
-          seller: {
-            "@type": "Organization",
-            name: company.name,
-          },
-        },
+        url: `${company.url}/products/${product.slug}`,
       },
       {
         "@type": "MedicalWebPage",
